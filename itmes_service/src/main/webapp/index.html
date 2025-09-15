@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/Style.css">
+    <title>  Items </title>
+</head>
+<body >
+
+	<header >
+  <!-- Fixed navbar -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Fixed navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" >Contact</a>
+          </li>
+        </ul>
+        
+      </div>
+    </div>
+  </nav>
+</header>	
+
+
+<div class="container mt-3">
+	<div class="start-templat">
+		<h1> Items</h1>
+		<form action="ItemsController" method="GET" onsubmit="return validateForm()">
+		
+		<!-- get  Item ID  as text in name -->
+<!-- 		<label for="ID">Item ID </label>
+ -->        <input type="hidden" class="form-control mb-3" id="ID" name="itemID" placeholder="GENERATED"
+         oninput="this.setCustomValidity('')">
+		
+		<!-- get  Item Name  as text in name -->
+		<label for="Name">Name </label>
+        <input type="text" class="form-control mb-3" id="Name" name="name" placeholder="Item Name" required
+         oninput="this.setCustomValidity('')">
+		
+		
+		
+		<label for="Price">Price</label>
+        <input type="number" class="form-control mb-3" id="Price" name="price"  required
+         min="0"  
+        oninvalid=""
+        oninput="this.setCustomValidity('')" >  
+        
+        <!-- get  total_number  -->
+      
+		<label for="TotalNumber">Total Number</label>
+		<input type="number" class="form-control mb-3"  id="TotalNumber" name="totalNumber" required
+		 min="0"   
+         oninvalid=""
+         oninput="this.setCustomValidity('')">
+		
+			 <!-- Hidden field to tell servlet the action -->
+    	<input type="hidden" name="action" value="addItem">
+        
+        <button  class="btn btn-success d-block w-100" id="addBtn">Add Item</button>
+        
+		</form>		
+	</div>
+</div>
+
+<div class="container mt-3 mb-3">
+
+	<a class="btn btn-secondary w-100" href="ItemsController">View Items</a>
+</div>
+<div class="container mb-3">
+
+	<a class="btn btn-warning w-100" href="DetailsController?action=viewAll">View Item Details</a>
+</div>
+
+   
+
+	<script src="js/script.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    
+  
+</body>
+</html>	
